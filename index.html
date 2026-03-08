@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUKUOKA ESCAPE - 3D Fukuoka Running Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    #vignette {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      box-shadow: inset 0 0 150px rgba(255, 0, 0, 0);
+      transition: box-shadow 0.3s ease;
+      z-index: 15;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="game-container">
+    <div id="vignette"></div>
+    <div id="hud">
+      <div class="hud-stats">
+        <div class="stat-box">
+          <span class="label">DISTANCE</span>
+          <span id="distance-val" class="value">00000</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">ALERT LEVEL</span>
+          <span id="speed-val" class="value">LOW</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="start-screen" class="overlay">
+      <div class="content">
+        <h1 class="logo">FUKUOKA<span>ESCAPE</span></h1>
+        <p class="subtitle">THE GREAT ESCAPE FROM HAKATA</p>
+        <button id="start-button">ENGINE ON / START ESCAPE</button>
+        <div class="controls-hint">
+          <span>A / D or ← / → : STEER THROUGH TENJIN</span>
+          <span>SPACE : BOOST JUMP</span>
+          <span>SHIFT / W : FULL EFFORT DASH</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="game-over-screen" class="overlay hidden">
+      <div class="content">
+        <h2 class="title">CAPTURED</h2>
+        <p class="summary">ESCAPE ATTEMPT TERMINATED</p>
+        <div class="final-score">
+          <span>DISTANCE COVERED</span>
+          <span id="final-distance">0</span>
+        </div>
+        <button id="restart-button">RETRY ESCAPE</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
